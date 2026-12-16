@@ -1,0 +1,7 @@
+# Install PyTorch/torchvision builds matching the target CUDA/driver first.
+torch
+torchvision
+numpy
+opencv-python
+Pillow
+# Tkinter is supplied by the Python/system installation, not pip.

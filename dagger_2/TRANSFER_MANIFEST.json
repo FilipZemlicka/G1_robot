@@ -1,0 +1,338 @@
+[
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/AUDIT_20261109.md",
+    "destination": "config_run/dagger_recurrent/AUDIT_20261109.md",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "281de6edf6f5937d241f3eac55b2762323e71e7cd050467cba24a38068633a6f"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/INPUT_AUDIT.md",
+    "destination": "config_run/dagger_recurrent/INPUT_AUDIT.md",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "c2cf53de8da37aef2b1440ac26bc1382a54d3e85829279abcfdd67f09a56bd5d"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/README.md",
+    "destination": "config_run/dagger_recurrent/README.md",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "258b204745bcec351fde2b9aee227576d5a2155d29810c07f85f8d15aa8a4983"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/VALIDATION_20261109.md",
+    "destination": "config_run/dagger_recurrent/VALIDATION_20261109.md",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "a87815c1383abfb913cb899846e83985a3c4eb9e16d892bacd5349b89536b319"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/VALIDATION_STAGE_BETA_20261109.md",
+    "destination": "config_run/dagger_recurrent/VALIDATION_STAGE_BETA_20261109.md",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "d52fb06e12f55d7310d2e4e4c4769ac5841a18949706a2b66b58e4026a7eef75"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/__init__.py",
+    "destination": "config_run/dagger_recurrent/__init__.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "a6103cf5424db36fc66631bac2daffe0e37f1dad61a3d2ff1a2dcf4a4481d42c"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/buffer.py",
+    "destination": "config_run/dagger_recurrent/buffer.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "fa31739ee88bf4ab17ad4b066bee2cb6c676d51f9c959668ff1dfa0c868e9a85"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/checkpoint.py",
+    "destination": "config_run/dagger_recurrent/checkpoint.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "d0b0217d31ccdfc99592c8de28891976ec6192016b61a40f11783ac900dccbdf"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/evaluation.py",
+    "destination": "config_run/dagger_recurrent/evaluation.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "5f78656bcc96ab1e4b01e0aca663f315f076a9dd953f6c5f729f2823bf228509"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/finetuning.py",
+    "destination": "config_run/dagger_recurrent/finetuning.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "e6eb5c3fba3c7d5c606055006c1ff7f48a1225fa8408ae8a3e0037d616d0e02d"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/inputs.py",
+    "destination": "config_run/dagger_recurrent/inputs.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "a9b7654f24e67c93ba714bc243cbb419aaccba1491010bca9b5761a63d0428f8"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/runner.py",
+    "destination": "config_run/dagger_recurrent/runner.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "ca78b0b669999ffdad9defa64652bfe9343f4a0ffb0048ab18a1581330259ad9"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/stage_beta.py",
+    "destination": "config_run/dagger_recurrent/stage_beta.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "a74916a21bd1250c9400160122ca67e6bc0d1186b12eb84a8fad65f402d51119"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/stage_probe.py",
+    "destination": "config_run/dagger_recurrent/stage_probe.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "a434a8e3db0e08fa1959c555bc6988f48802aecedad194426c47cfad394f0872"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/student_net.py",
+    "destination": "config_run/dagger_recurrent/student_net.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "219174d0b5a99861b32a7544ba5985dda5678c2e2eb04ab28b83266bdb41c6f4"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/test_finetuning.py",
+    "destination": "config_run/dagger_recurrent/test_finetuning.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "2661ef465ea27e75fecdef5511f7144f54a0532a6ae556aa5a8a5be274b726a0"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/test_learning.py",
+    "destination": "config_run/dagger_recurrent/test_learning.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "357afc7b77274cde734987076e4bb1cbcf96d1d74dc710ad9ee6793aab290d4d"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/test_pipeline.py",
+    "destination": "config_run/dagger_recurrent/test_pipeline.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "cdbde3a5f7e88a0ec3ec7596a9677538d70784a9d5bb7df5c4ed0632152c864a"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/test_sequence_integrity.py",
+    "destination": "config_run/dagger_recurrent/test_sequence_integrity.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "9cdd04d09efac24839c16cb55ff954897d6a67345dc4f94820bfb5ec72dc5a5e"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/test_stage_beta.py",
+    "destination": "config_run/dagger_recurrent/test_stage_beta.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "b6978b0db109846b873f5e994ab506bcfecfaf8077dffcdc13ec086170f88135"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/test_student.py",
+    "destination": "config_run/dagger_recurrent/test_student.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "06f6dc1b0466220c29e486afcc252c7a8f7bdcc725aed54a9773e2b6b8ff8fb9"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/test_training_audit.py",
+    "destination": "config_run/dagger_recurrent/test_training_audit.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "f8ff733083f55f49aaae0f8a19d65ed7d9a5ea9033be14aa3241f92efea28fd7"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/validation_stage_beta_results.json",
+    "destination": "config_run/dagger_recurrent/validation_stage_beta_results.json",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "908b9e22c7c16be9ee97e049fea89281b94e5cbdaee7518d2376bdeec227e5d5"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/verify_learning.py",
+    "destination": "config_run/dagger_recurrent/verify_learning.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "89ea8dd7d6ab68c11138cce8c51a720682260c61643467b765df787566507fb0"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/dagger_recurrent/verify_stage_training.py",
+    "destination": "config_run/dagger_recurrent/verify_stage_training.py",
+    "purpose": "Original recurrent module; trainer files are reference, inference needs no simulator",
+    "sha256": "a0db3c291d28d39e702dbe49d06021e020f4f751e6feb30d87a8d7e74241d19c"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/student_vision.py",
+    "destination": "config_run/student_vision.py",
+    "purpose": "Exact recurrent RGB preprocessing",
+    "sha256": "2f343386256a89b653999c3c6970ecc471ff708b17681dee22da025284340df4"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/__init__.py",
+    "destination": "config_run/__init__.py",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "46a06ea14fbefc8ad7ac8b35d03ad7db6a90e61eecc89b6489d0dbf709f3ebda"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/deploy_dagger_student_v1.py",
+    "destination": "config_run/deploy_dagger_student_v1.py",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "13c18bd1d1e5a4f07e48f1dde06bdbbafdbbeb82befa8752fbd8c8114d4b3b35"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/deploy_dagger_student_v1.md",
+    "destination": "config_run/deploy_dagger_student_v1.md",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "aea086698ae1789884e494f5963186be81fc75cf4103e5127c39fc806fe3f29f"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/deploy_dagger_separate_real.py",
+    "destination": "config_run/deploy_dagger_separate_real.py",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "ff63f95b59219f4c316979340f5cd9281a05708a37ea577ea1e61f41d72d2b62"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/deploy_dagger_real_camera_sim.py",
+    "destination": "config_run/deploy_dagger_real_camera_sim.py",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "d430427ee736d9dff30c25671db1cf34ec7924a1b9cf72d56134a325e8c853bc"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/dagger_separate_real.md",
+    "destination": "config_run/dagger_separate_real.md",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "2b0394f0dd36a08b3bdd6fd8479a24998569cf4402d7e6a4e0980968618a787e"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/dagger_vp/deployment.py",
+    "destination": "config_run/dagger_vp/deployment.py",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "d2505e101d529dc9be7a4ece6005d49f309ae69424fd50901dcb99f6858465c5"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/dagger_vp/server_v8.py",
+    "destination": "config_run/dagger_vp/server_v8.py",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "3b28814eb74ee713bce5ef179b10ed823e7074d9e1ae6100fe8947aef0300280"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/dagger_vp/student_v1_runtime.py",
+    "destination": "config_run/dagger_vp/student_v1_runtime.py",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "8cc4b056ea47d0f714b8f54501569bad22b8d934745619beae122f02de86fefc"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/dagger_vp/input_video.py",
+    "destination": "config_run/dagger_vp/input_video.py",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "441df0e58005a7de7a3c807a5bcd96f93f0d9d7c814c58324f29a7548bc9aef9"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/dagger_vp/student_net.py",
+    "destination": "config_run/dagger_vp/student_net.py",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "5765676fc6ee6d8dc81049fd85a2399cf9fb1ce2bf87fee2ecd9e3973ce74994"
+  },
+  {
+    "source": "/home/student/code/RoboVerse/config_run/output/dagger_separate/deployment_layout.json",
+    "destination": "config_run/output/dagger_separate/deployment_layout.json",
+    "purpose": "Legacy deployment baseline; not compatible with recurrent checkpoint until adapted",
+    "sha256": "4d642f47698a8a258fdf4fa211203e9959531fdd227c26c8e9d20bfe2edcb1f4"
+  },
+  {
+    "source": "/home/student/G1/server_v8/pc_server/external_control_client.py",
+    "destination": "robot_client/external_control_client.py",
+    "purpose": "Standalone WalkingArms HTTP client with waist support",
+    "sha256": "6d3c78d509b3758d1b94d54218b02bc0525269c1e442aadc56ea7bd27c5751fe"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/configs/chairman_separate/train_dagger.yaml",
+    "destination": "reference/training/config_run/configs/chairman_separate/train_dagger.yaml",
+    "purpose": "Reference for action units, limits, default pose, camera and training; not an executable simulator distribution",
+    "sha256": "92fc2b2b01bd70d9fd98b33155b4f410b33048dbddb095d917eb78195f1b2aaa"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/configs/chairman_separate/train_dagger_l40_400.yaml",
+    "destination": "reference/training/config_run/configs/chairman_separate/train_dagger_l40_400.yaml",
+    "purpose": "Reference for action units, limits, default pose, camera and training; not an executable simulator distribution",
+    "sha256": "20e33d170a1d980aa2f4cd966ffbc81c27a96b4e6db374a1c0fdd54fc4b75195"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/configs/chairman_separate/eval_dagger.yaml",
+    "destination": "reference/training/config_run/configs/chairman_separate/eval_dagger.yaml",
+    "purpose": "Reference for action units, limits, default pose, camera and training; not an executable simulator distribution",
+    "sha256": "1bafb4dd4b6b5900bcbdd37bdd24cb8fefc43e99ddefdf5f22bedd936d2b73e0"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/configs/chairman_separate/eval_dagger_video.yaml",
+    "destination": "reference/training/config_run/configs/chairman_separate/eval_dagger_video.yaml",
+    "purpose": "Reference for action units, limits, default pose, camera and training; not an executable simulator distribution",
+    "sha256": "f9970ba5b69a9148750c58de0bc42eaab70b9a289edf8a95691f0a7218942060"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/camera_fov.md",
+    "destination": "reference/training/config_run/camera_fov.md",
+    "purpose": "Reference for action units, limits, default pose, camera and training; not an executable simulator distribution",
+    "sha256": "d4e649fe5dccf13b533a32b1cfe44df2dbd65927416b8f2156117c8e7a998b34"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/SB3_chairman_multi_env.py",
+    "destination": "reference/training/config_run/SB3_chairman_multi_env.py",
+    "purpose": "Reference for action units, limits, default pose, camera and training; not an executable simulator distribution",
+    "sha256": "c660996c432d5c5f40a9d242a824c1906d8c2cc8cf83d8f64b95bc9925c827f5"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/SB3_chairman_separate.py",
+    "destination": "reference/training/config_run/SB3_chairman_separate.py",
+    "purpose": "Reference for action units, limits, default pose, camera and training; not an executable simulator distribution",
+    "sha256": "d4b2232f6dccde67c46bec3c3030340fc61ddbd0d385a61e0586873e2580e2c1"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/metasim/cfg/robots/g1_cfg_with_hands.py",
+    "destination": "reference/training/metasim/cfg/robots/g1_cfg_with_hands.py",
+    "purpose": "Reference for action units, limits, default pose, camera and training; not an executable simulator distribution",
+    "sha256": "0875f5100a99de9f780fb2c3db4bc2cc8a8479c87ddecbf2c545c73b9b983a7f"
+  },
+  {
+    "source": "/home/student/G1/server_v8/pc_server/g1_server/telemetry.py",
+    "destination": "reference/server_v8/pc_server/g1_server/telemetry.py",
+    "purpose": "Protocol and telemetry reference; existing server remains external and unchanged",
+    "sha256": "7f9c817dfac9c5bf8be88bc0df11514c0cbf229942a248dcb4c2b4162332350c"
+  },
+  {
+    "source": "/home/student/G1/server_v8/pc_server/g1_server/external_control.py",
+    "destination": "reference/server_v8/pc_server/g1_server/external_control.py",
+    "purpose": "Protocol and telemetry reference; existing server remains external and unchanged",
+    "sha256": "b3620c946423d9734d350d97583ffa252c40d199112cf9951d1b3507925c4dd3"
+  },
+  {
+    "source": "/home/student/G1/server_v8/pc_server/g1_server/http_handler.py",
+    "destination": "reference/server_v8/pc_server/g1_server/http_handler.py",
+    "purpose": "Protocol and telemetry reference; existing server remains external and unchanged",
+    "sha256": "faa1cf3cf0685cb2b8b79725b3e00e722829f98931badddceb9aa47a2503d0dd"
+  },
+  {
+    "source": "/home/student/G1/server_v8/pc_server/g1_server/constants.py",
+    "destination": "reference/server_v8/pc_server/g1_server/constants.py",
+    "purpose": "Protocol and telemetry reference; existing server remains external and unchanged",
+    "sha256": "06f8df41495ccd92900222604ae959a3ba3f432dd57ce095a5d971ec5ce1c5df"
+  },
+  {
+    "source": "/home/student/G1/server_v8/code/g1_telemetry_udp_sender_v3.py",
+    "destination": "reference/server_v8/code/g1_telemetry_udp_sender_v3.py",
+    "purpose": "Protocol and telemetry reference; existing server remains external and unchanged",
+    "sha256": "c5979a2f34775369e9a16568c5cfcfcd27f2902087366f31fda5a68c330cfac7"
+  },
+  {
+    "source": "/home/student/G1/server_v8/code/g1_robot_command_receiver.py",
+    "destination": "reference/server_v8/code/g1_robot_command_receiver.py",
+    "purpose": "Protocol and telemetry reference; existing server remains external and unchanged",
+    "sha256": "6c0c080841e74dc255c36b151727490c22257052fab40f6b4ffbf836e30be0d3"
+  },
+  {
+    "source": "/home/student/G1/server_v8/code/g1_nx.toml",
+    "destination": "reference/server_v8/code/g1_nx.toml",
+    "purpose": "Protocol and telemetry reference; existing server remains external and unchanged",
+    "sha256": "d311af1cb3fa981a28040d3d2e20d587dd28696afec8d5c6696d64d2457e4d49"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/config_run/SB3_chairman_env.py",
+    "destination": "reference/training/config_run/SB3_chairman_env.py",
+    "purpose": "Physical action contract and IMU/robot frame reference; meshes/simulation assets not required for inference",
+    "sha256": "3626e328dfeb01aad4c01563579d2cf3e0705f7e41d01aecbb09c302f1066250"
+  },
+  {
+    "source": "/home/student/G1/code/RoboVerse/roboverse_data/robots/g1/urdf/g1_mygym.urdf",
+    "destination": "reference/training/roboverse_data/robots/g1/urdf/g1_mygym.urdf",
+    "purpose": "Physical action contract and IMU/robot frame reference; meshes/simulation assets not required for inference",
+    "sha256": "2d1e2ddd3f2f51139b512678a5ae293f5bb6cb5ac2f4f8a78080089d860dbc30"
+  }
+]

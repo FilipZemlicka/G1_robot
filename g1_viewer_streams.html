@@ -1,0 +1,1230 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Unitree G1 – live viewer</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #0b0f14;
+    }
+
+    #scene {
+      position: fixed;
+      inset: 0;
+    }
+
+    .panel {
+      position: fixed;
+      z-index: 2;
+      top: 18px;
+      left: 18px;
+      width: min(390px, calc(100vw - 36px));
+      max-height: calc(100vh - 36px);
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid #293445;
+      border-radius: 12px;
+      background: #111923e8;
+      box-shadow: 0 10px 40px #0008;
+    }
+
+    h1 {
+      margin: 0 0 13px;
+      font-size: 17px;
+      font-weight: 650;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 8px 0;
+      color: #aab7c7;
+      font-size: 13px;
+    }
+
+    .value {
+      color: #eef4fb;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      margin-right: 7px;
+      border-radius: 50%;
+      background: #ef5d68;
+    }
+
+    #dot.live {
+      background: #32d583;
+      box-shadow: 0 0 10px #32d583;
+    }
+
+    .hint {
+      margin: 13px 0 0;
+      color: #718096;
+      font-size: 11px;
+      line-height: 1.45;
+    }
+
+    #error {
+      display: none;
+      margin-top: 12px;
+      padding: 9px;
+      border-radius: 7px;
+      background: #58252b;
+      color: #ffd6d8;
+      font-size: 12px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: #aab7c7;
+    }
+
+    .section {
+      margin-top: 14px;
+      padding-top: 11px;
+      border-top: 1px solid #293445;
+    }
+
+    .section h2 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      color: #7dd3fc;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .warn {
+      color: #fbbf24 !important;
+    }
+
+    .bad {
+      color: #fb7185 !important;
+    }
+
+    details {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #8fa0b5;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 10px;
+    }
+
+    .switchRow {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      margin: 9px 0;
+      font-size: 13px;
+      color: #aab7c7;
+    }
+
+    .switchRow input {
+      width: 18px;
+      height: 18px;
+    }
+
+    #cameraPanel {
+      display: none;
+      position: fixed;
+      z-index: 3;
+      right: 18px;
+      top: 18px;
+      width: min(420px, calc(100vw - 36px));
+      background: #111923ee;
+      border: 1px solid #293445;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px #0008;
+    }
+
+    #cameraPanel .cameraTitle {
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #aab7c7;
+    }
+
+    #cameraImage {
+      display: block;
+      width: 100%;
+      min-height: 180px;
+      object-fit: contain;
+      background: #05080c;
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/examples/jsm/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <div id="scene"></div>
+
+  <section id="cameraPanel">
+    <div class="cameraTitle">RGB kamera</div>
+    <img id="cameraImage" alt="RGB stream">
+  </section>
+
+  <aside class="panel">
+    <h1><span id="dot"></span>Unitree G1</h1>
+
+    <div class="row">
+      <span>UDP spojení</span>
+      <span class="value" id="status">čekám na data</span>
+    </div>
+
+    <div class="row">
+      <span>Frekvence</span>
+      <span class="value" id="rate">— Hz</span>
+    </div>
+
+    <div class="row">
+      <span>Zdroj</span>
+      <span class="value" id="source">—</span>
+    </div>
+
+    <div class="row">
+      <span>Motory</span>
+      <span class="value" id="motors">—</span>
+    </div>
+
+    <div class="row">
+      <span>IMU quaternion</span>
+      <span class="value" id="imu">—</span>
+    </div>
+
+    <div class="section">
+      <h2>Napájení</h2>
+
+      <div class="row">
+        <span>Baterie</span>
+        <span class="value" id="batterySoc">—</span>
+      </div>
+
+      <div class="row">
+        <span>Napětí / proud</span>
+        <span class="value" id="batteryPower">—</span>
+      </div>
+
+      <div class="row">
+        <span>Výkon</span>
+        <span class="value" id="batteryWatts">—</span>
+      </div>
+
+      <div class="row">
+        <span>Články min/max/Δ</span>
+        <span class="value" id="cells">—</span>
+      </div>
+
+      <div class="row">
+        <span>BMS teplota</span>
+        <span class="value" id="bmsTemp">—</span>
+      </div>
+
+      <div class="row">
+        <span>Max. teplota motoru</span>
+        <span class="value" id="motorTemp">—</span>
+      </div>
+
+      <div class="row">
+        <span>Mainboard teplota</span>
+        <span class="value" id="mainboardTemp">—</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Pohyb</h2>
+
+      <div class="row">
+        <span>Provozní režim</span>
+        <span class="value" id="operatingMode">—</span>
+      </div>
+
+      <div class="row">
+        <span>Motion mode</span>
+        <span class="value" id="sportMode">—</span>
+      </div>
+
+      <div class="row">
+        <span>Gait</span>
+        <span class="value" id="gait">—</span>
+      </div>
+
+      <div class="row">
+        <span>Rychlost</span>
+        <span class="value" id="velocity">—</span>
+      </div>
+
+      <div class="row">
+        <span>Výška těla</span>
+        <span class="value" id="bodyHeight">—</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Diagnostika</h2>
+
+      <div class="row">
+        <span>Error code</span>
+        <span class="value" id="errorCode">—</span>
+      </div>
+
+      <div class="row">
+        <span>Motor error state</span>
+        <span class="value" id="lostMotors">—</span>
+      </div>
+
+      <div class="row">
+        <span>Motor modes</span>
+        <span class="value" id="motorModes">—</span>
+      </div>
+
+      <div class="row">
+        <span>mode_machine / mode_pr</span>
+        <span class="value" id="machineMode">—</span>
+      </div>
+
+      <div class="row">
+        <span>Stáří dat</span>
+        <span class="value" id="dataAge">—</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Datové streamy</h2>
+
+      <div class="switchRow">
+        <span>LiDAR pointcloud</span>
+        <input id="streamLidar" type="checkbox">
+      </div>
+
+      <div class="switchRow">
+        <span>RGB-D pointcloud</span>
+        <input id="streamRgbd" type="checkbox">
+      </div>
+
+      <div class="switchRow">
+        <span>RGB kamera</span>
+        <input id="streamCamera" type="checkbox">
+      </div>
+
+      <div class="row">
+        <span>Stav streamů</span>
+        <span class="value" id="streamStatus">vypnuto</span>
+      </div>
+    </div>
+
+    <label>
+      <input id="useImu" type="checkbox">
+      Natočit robota podle IMU
+    </label>
+
+    <details>
+      <summary>Raw telemetry</summary>
+      <pre id="rawTelemetry">—</pre>
+    </details>
+
+    <div id="error"></div>
+
+    <p class="hint">
+      Myš: levé tlačítko otáčí, kolečko přibližuje, pravé posouvá.
+    </p>
+  </aside>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+    import URDFLoader from 'https://cdn.jsdelivr.net/npm/urdf-loader@0.12.6/src/URDFLoader.js';
+
+    /*
+     * ============================================================
+     * KONFIGURACE SOUŘADNICOVÝCH RÁMCŮ
+     * ============================================================
+     *
+     * Celá scéna používá ROS konvenci:
+     *   X dopředu
+     *   Y doleva
+     *   Z nahoru
+     *
+     * LiDAR data přicházejí ve frame_id "livox_frame".
+     * Níže je výchozí korekce 180° kolem osy X.
+     *
+     * Až získáš přesnou TF transformaci:
+     *   base_link <- livox_frame
+     * nahraď LIDAR_TRANSLATION a LIDAR_ROTATION_RPY.
+     */
+
+    const ROBOT_Z_OFFSET = 0.82;
+
+    const LIDAR_TRANSLATION = {
+      x: 0.0,
+      y: 0.0,
+      z: 1.35
+    };
+
+    const LIDAR_ROTATION_RPY = {
+      roll: 0.0,
+      pitch: 0.0,
+      yaw: 0.0
+    };
+
+    const RGBD_TRANSLATION = {
+      x: 0.0,
+      y: 0.0,
+      z: 1.35
+    };
+
+    const RGBD_ROTATION_RPY = {
+      roll: 0.0,
+      pitch: -Math.PI/4,
+      yaw: Math.PI/2
+    };
+
+    /*
+     * Pokud se robot při zapnutí IMU otáčí opačně,
+     * změň USE_IMU_CONJUGATE na true.
+     */
+    const USE_IMU_CONJUGATE = false;
+
+    /*
+     * Pevná korekce mezi IMU frame a URDF base frame.
+     * Výchozí je jednotková rotace.
+     */
+    const IMU_CORRECTION_RPY = {
+      roll: 0.0,
+      pitch: 0.0,
+      yaw: 0.0
+    };
+
+    const JOINTS = [
+      'left_hip_pitch_joint',
+      'left_hip_roll_joint',
+      'left_hip_yaw_joint',
+      'left_knee_joint',
+      'left_ankle_pitch_joint',
+      'left_ankle_roll_joint',
+
+      'right_hip_pitch_joint',
+      'right_hip_roll_joint',
+      'right_hip_yaw_joint',
+      'right_knee_joint',
+      'right_ankle_pitch_joint',
+      'right_ankle_roll_joint',
+
+      'waist_yaw_joint',
+      'waist_roll_joint',
+      'waist_pitch_joint',
+
+      'left_shoulder_pitch_joint',
+      'left_shoulder_roll_joint',
+      'left_shoulder_yaw_joint',
+      'left_elbow_joint',
+      'left_wrist_roll_joint',
+      'left_wrist_pitch_joint',
+      'left_wrist_yaw_joint',
+
+      'right_shoulder_pitch_joint',
+      'right_shoulder_roll_joint',
+      'right_shoulder_yaw_joint',
+      'right_elbow_joint',
+      'right_wrist_roll_joint',
+      'right_wrist_pitch_joint',
+      'right_wrist_yaw_joint'
+    ];
+
+    const SPORT_MODES = {
+      0: 'idle / default stand',
+      1: 'balance stand',
+      2: 'pose',
+      3: 'locomotion',
+      4: 'reserved',
+      5: 'lie down',
+      6: 'joint lock',
+      7: 'damping',
+      8: 'recovery stand',
+      9: 'reserved',
+      10: 'sit',
+      11: 'front flip',
+      12: 'front jump',
+      13: 'front pounce'
+    };
+
+    const GAITS = {
+      0: 'idle',
+      1: 'trot',
+      2: 'run',
+      3: 'stairs up',
+      4: 'stairs down',
+      9: 'adjust'
+    };
+
+    const $ = id => document.getElementById(id);
+
+    const fmt = (value, digits = 1, suffix = '') =>
+      Number.isFinite(Number(value))
+        ? `${Number(value).toFixed(digits)}${suffix}`
+        : '—';
+
+    function showError(message) {
+      $('error').textContent = message;
+      $('error').style.display = 'block';
+    }
+
+    function quaternionFromRpy({ roll, pitch, yaw }) {
+      return new THREE.Quaternion().setFromEuler(
+        new THREE.Euler(roll, pitch, yaw, 'XYZ')
+      );
+    }
+
+    function applyFrameTransform(group, translation, rotationRpy) {
+      group.position.set(
+        translation.x,
+        translation.y,
+        translation.z
+      );
+
+      group.quaternion.copy(
+        quaternionFromRpy(rotationRpy)
+      );
+    }
+
+    function updateTelemetry(packet) {
+      const battery = packet.battery || {};
+
+      $('batterySoc').textContent =
+        Number.isFinite(Number(battery.soc_percent))
+          ? `${Number(battery.soc_percent).toFixed(0)} % (SOH ${fmt(battery.soh_percent, 0, '%')})`
+          : '—';
+
+      $('batteryPower').textContent =
+        `${fmt(battery.voltage_v, 2, ' V')} / ${fmt(battery.current_a, 2, ' A')}`;
+
+      $('batteryWatts').textContent =
+        fmt(battery.power_w, 1, ' W');
+
+      $('cells').textContent =
+        `${fmt(battery.cell_min_v, 3)} / ` +
+        `${fmt(battery.cell_max_v, 3)} / ` +
+        `${fmt(battery.cell_delta_v, 3, ' V')}`;
+
+      $('bmsTemp').textContent =
+        `${fmt(battery.temperature_min_c, 0)}–` +
+        `${fmt(battery.temperature_max_c, 0, ' °C')}`;
+
+      const maxMotorTemperature =
+        packet.health?.max_motor_temperature_c;
+
+      $('motorTemp').textContent =
+        fmt(maxMotorTemperature, 1, ' °C');
+
+      $('motorTemp').className =
+        `value ${
+          Number(maxMotorTemperature) >= 75
+            ? 'bad'
+            : Number(maxMotorTemperature) >= 60
+              ? 'warn'
+              : ''
+        }`;
+
+      $('mainboardTemp').textContent =
+        fmt(packet.health?.mainboard_temperature_c, 1, ' °C');
+
+      const motion = packet.motion || packet.sport || {};
+      const textStates = packet.state_strings || {};
+      const textSummary =
+        Object.values(textStates).filter(Boolean).join(' | ');
+
+      $('operatingMode').textContent =
+        packet.operating_mode_hint ||
+        textSummary ||
+        'nezjištěno';
+
+      $('sportMode').textContent =
+        SPORT_MODES[motion.mode] ??
+        motion.mode ??
+        '—';
+
+      $('gait').textContent =
+        GAITS[motion.gait_type] ??
+        motion.gait_type ??
+        '—';
+
+      const velocity = motion.velocity_mps;
+
+      const speed =
+        Array.isArray(velocity) && velocity.length >= 2
+          ? Math.hypot(
+              Number(velocity[0]) || 0,
+              Number(velocity[1]) || 0
+            )
+          : NaN;
+
+      $('velocity').textContent =
+        fmt(speed, 2, ' m/s');
+
+      $('bodyHeight').textContent =
+        fmt(motion.body_height_m, 3, ' m');
+
+      const errorCode = motion.error_code;
+
+      $('errorCode').textContent =
+        errorCode ?? '—';
+
+      $('errorCode').className =
+        `value ${Number(errorCode) ? 'bad' : ''}`;
+
+      const motorErrors =
+        packet.health?.motors_with_error_state || [];
+
+      $('lostMotors').textContent =
+        motorErrors.length
+          ? motorErrors.join(', ')
+          : '0';
+
+      $('lostMotors').className =
+        `value ${motorErrors.length ? 'bad' : ''}`;
+
+      $('motorModes').textContent =
+        Object.entries(packet.motor_mode_counts || {})
+          .map(([mode, count]) => `${mode}:${count}`)
+          .join('  ') || '—';
+
+      $('machineMode').textContent =
+        `${packet.robot?.mode_machine ?? '—'} / ` +
+        `${packet.robot?.mode_pr ?? '—'}`;
+
+      const ages =
+        Object.values(packet.source_age_s || {})
+          .filter(Number.isFinite)
+          .filter(value => value < 10);
+
+      $('dataAge').textContent =
+        ages.length
+          ? `${(Math.max(...ages) * 1000).toFixed(0)} ms`
+          : '—';
+
+      $('rawTelemetry').textContent = JSON.stringify(
+        {
+          robot: packet.robot,
+          operating_mode_hint: packet.operating_mode_hint,
+          state_strings: packet.state_strings,
+          battery: packet.battery,
+          motion: packet.motion,
+          emergency_stop: packet.emergency_stop,
+          health: packet.health,
+          motor_mode_counts: packet.motor_mode_counts,
+          mainboard: packet.mainboard,
+          remote: packet.remote,
+          source_age_s: packet.source_age_s
+        },
+        null,
+        2
+      );
+    }
+
+    /*
+     * ============================================================
+     * THREE.JS SCÉNA
+     * ============================================================
+     */
+
+    const host = document.querySelector('#scene');
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0f14);
+    scene.fog = new THREE.Fog(0x0b0f14, 5, 15);
+
+    /*
+     * Three.js standardně používá Y-up.
+     * Pro ROS/URDF zde explicitně nastavujeme Z-up.
+     */
+    THREE.Object3D.DEFAULT_UP.set(0, 0, 1);
+
+    const camera = new THREE.PerspectiveCamera(
+      42,
+      innerWidth / innerHeight,
+      0.01,
+      100
+    );
+
+    camera.up.set(0, 0, 1);
+    camera.position.set(2.4, 1.5, 1.3);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true
+    });
+
+    renderer.setPixelRatio(
+      Math.min(devicePixelRatio, 2)
+    );
+
+    renderer.setSize(
+      innerWidth,
+      innerHeight
+    );
+
+    renderer.outputColorSpace =
+      THREE.SRGBColorSpace;
+
+    renderer.shadowMap.enabled = true;
+
+    host.append(renderer.domElement);
+
+    const controls = new OrbitControls(
+      camera,
+      renderer.domElement
+    );
+
+    controls.target.set(0, 0, 0.75);
+    controls.enableDamping = true;
+
+    scene.add(
+      new THREE.HemisphereLight(
+        0xbdd9ff,
+        0x25303a,
+        2.2
+      )
+    );
+
+    const sun = new THREE.DirectionalLight(
+      0xffffff,
+      2.6
+    );
+
+    sun.position.set(2, -2, 4);
+    scene.add(sun);
+
+    /*
+     * Grid leží v rovině XY, osa Z směřuje nahoru.
+     */
+    const grid = new THREE.GridHelper(
+      10,
+      40,
+      0x314055,
+      0x1c2633
+    );
+
+    grid.rotation.x = Math.PI / 2;
+    scene.add(grid);
+
+    /*
+     * Společný světový rámec.
+     */
+    const worldFrame = new THREE.Group();
+    worldFrame.name = 'worldFrame';
+    scene.add(worldFrame);
+
+    /*
+     * Robot frame: sem se aplikuje IMU orientace.
+     */
+    const robotFrame = new THREE.Group();
+    robotFrame.name = 'robotFrame';
+    worldFrame.add(robotFrame);
+
+    /*
+     * LiDAR frame: pevná TF transformace vůči robotovi.
+     */
+    const lidarFrame = new THREE.Group();
+    lidarFrame.name = 'livox_frame';
+    robotFrame.add(lidarFrame);
+
+    applyFrameTransform(
+      lidarFrame,
+      LIDAR_TRANSLATION,
+      LIDAR_ROTATION_RPY
+    );
+
+    /*
+     * RGB-D frame je připravený pro budoucí použití.
+     */
+    const rgbdFrame = new THREE.Group();
+    rgbdFrame.name = 'rgbd_frame';
+    robotFrame.add(rgbdFrame);
+
+    applyFrameTransform(
+      rgbdFrame,
+      RGBD_TRANSLATION,
+      RGBD_ROTATION_RPY
+    );
+
+    function makePointCloud(
+      color,
+      size,
+      parent
+    ) {
+      const geometry =
+        new THREE.BufferGeometry();
+
+      const material =
+        new THREE.PointsMaterial({
+          color,
+          size,
+          sizeAttenuation: true
+        });
+
+      const points =
+        new THREE.Points(
+          geometry,
+          material
+        );
+
+      points.visible = false;
+      parent.add(points);
+
+      return points;
+    }
+    lidarFrame.scale.set(1, -1, -1);
+    const lidarPoints = makePointCloud(
+      0x61dafb,
+      0.018,
+      lidarFrame
+    );
+    rgbdFrame.scale.set(-1, 1, -1);
+    const rgbdPoints = makePointCloud(
+      0xffb86c,
+      0.012,
+      rgbdFrame
+    );
+
+    /*
+     * ============================================================
+     * URDF ROBOT
+     * ============================================================
+     */
+
+    let robot = null;
+
+    const loader = new URDFLoader();
+    loader.packages = '';
+
+    loader.load(
+      '/G1_urdf.urdf',
+
+      model => {
+        robot = model;
+
+        /*
+         * Posun URDF tak, aby chodidla přibližně ležela na gridu.
+         * Pokud bude robot příliš vysoko/nízko, uprav ROBOT_Z_OFFSET.
+         */
+        robot.position.set(
+          0,
+          0,
+          ROBOT_Z_OFFSET
+        );
+
+        robot.traverse(object => {
+          if (object.isMesh) {
+            object.castShadow = true;
+            object.receiveShadow = true;
+          }
+        });
+
+        robotFrame.add(robot);
+      },
+
+      undefined,
+
+      error => {
+        showError(
+          'URDF/mesh se nepodařilo načíst. ' +
+          'Zkontroluj G1_urdf.urdf, složku meshes a internetové připojení. ' +
+          error
+        );
+      }
+    );
+
+    /*
+     * ============================================================
+     * ŘÍZENÍ STREAMŮ
+     * ============================================================
+     */
+
+    async function setStreams() {
+      const state = {
+        lidar: $('streamLidar').checked,
+        rgbd: $('streamRgbd').checked,
+        camera: $('streamCamera').checked
+      };
+
+      try {
+        const response = await fetch(
+          '/api/streams',
+          {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(state)
+          }
+        );
+
+        const reply = await response.json();
+
+        $('streamStatus').textContent =
+          reply.error ||
+          Object.entries(reply.streams || state)
+            .filter(([, enabled]) => enabled)
+            .map(([name]) => name)
+            .join(' + ') ||
+          'vypnuto';
+      } catch {
+        $('streamStatus').textContent =
+          'chyba řízení';
+      }
+
+      $('cameraPanel').style.display =
+        state.camera
+          ? 'block'
+          : 'none';
+
+      lidarPoints.visible = state.lidar;
+      rgbdPoints.visible = state.rgbd;
+    }
+
+    async function updatePointCloud(
+      source,
+      object
+    ) {
+      const checkbox =
+        source === 'lidar'
+          ? $('streamLidar')
+          : $('streamRgbd');
+
+      if (!checkbox.checked) {
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `/pointcloud/${source}.bin?t=${Date.now()}`,
+          {
+            cache: 'no-store'
+          }
+        );
+
+        if (!response.ok) {
+          return;
+        }
+
+        const data =
+          await response.arrayBuffer();
+
+        const view =
+          new DataView(data);
+
+        const metaLength =
+          view.getUint32(0, false);
+
+        const decoder =
+          new TextDecoder();
+
+        const meta = JSON.parse(
+          decoder.decode(
+            new Uint8Array(
+              data,
+              4,
+              metaLength
+            )
+          )
+        );
+
+        const xyzOffset =
+          4 + metaLength;
+
+        const xyz =
+          new Float32Array(
+            data.slice(xyzOffset)
+          );
+
+        object.geometry.setAttribute(
+          'position',
+          new THREE.BufferAttribute(
+            xyz,
+            3
+          )
+        );
+
+        object.geometry.computeBoundingSphere();
+        object.visible = true;
+
+        object.userData.frameId =
+          meta.frame_id || '';
+      } catch {
+        /*
+         * Při čekání na první frame server vrací 404.
+         * Není potřeba zobrazovat chybu uživateli.
+         */
+      }
+    }
+
+    /*
+     * ============================================================
+     * TELEMETRIE
+     * ============================================================
+     */
+
+    let packetCount = 0;
+    let rateTime = performance.now();
+    let lastPacket = 0;
+
+    const imuCorrection =
+      quaternionFromRpy(
+        IMU_CORRECTION_RPY
+      );
+
+    const events =
+      new EventSource('/events');
+
+    events.onmessage = event => {
+      let packet;
+
+      try {
+        packet =
+          JSON.parse(event.data);
+      } catch {
+        return;
+      }
+
+      lastPacket =
+        performance.now();
+
+      packetCount++;
+
+      $('dot').classList.add('live');
+      $('status').textContent = 'živé';
+
+      $('source').textContent =
+        packet._web?.source ?? '—';
+
+      $('motors').textContent =
+        Array.isArray(packet.motors)
+          ? packet.motors.length
+          : '—';
+
+      updateTelemetry(packet);
+
+      const quaternion =
+        packet.imu?.quaternion_wxyz;
+
+      if (
+        Array.isArray(quaternion) &&
+        quaternion.length === 4
+      ) {
+        $('imu').textContent =
+          quaternion
+            .map(value =>
+              Number(value).toFixed(2)
+            )
+            .join(' ');
+
+        if ($('useImu').checked) {
+          const imuQuaternion =
+            new THREE.Quaternion(
+              quaternion[1],
+              quaternion[2],
+              quaternion[3],
+              quaternion[0]
+            ).normalize();
+
+          if (USE_IMU_CONJUGATE) {
+            imuQuaternion.conjugate();
+          }
+
+          robotFrame.quaternion
+            .copy(imuQuaternion)
+            .multiply(imuCorrection)
+            .normalize();
+        } else {
+          robotFrame.quaternion.identity();
+        }
+      }
+
+      if (
+        robot &&
+        Array.isArray(packet.motors)
+      ) {
+        for (const motor of packet.motors) {
+          const jointName =
+            JOINTS[Number(motor.i)];
+
+          if (
+            jointName &&
+            Number.isFinite(
+              Number(motor.q)
+            )
+          ) {
+            robot.setJointValue(
+              jointName,
+              Number(motor.q)
+            );
+          }
+        }
+      }
+    };
+
+    events.onerror = () => {
+      $('status').textContent =
+        'web odpojen';
+
+      $('dot').classList.remove('live');
+    };
+
+    setInterval(() => {
+      const now =
+        performance.now();
+
+      const elapsedSeconds =
+        (now - rateTime) / 1000;
+
+      $('rate').textContent =
+        `${(packetCount / elapsedSeconds).toFixed(1)} Hz`;
+
+      packetCount = 0;
+      rateTime = now;
+
+      if (
+        lastPacket &&
+        now - lastPacket > 1500
+      ) {
+        $('status').textContent =
+          'bez UDP dat';
+
+        $('dot').classList.remove('live');
+      }
+    }, 1000);
+
+    /*
+     * ============================================================
+     * PERIODICKÉ NAČÍTÁNÍ MÉDIÍ
+     * ============================================================
+     */
+
+    for (
+      const id of [
+        'streamLidar',
+        'streamRgbd',
+        'streamCamera'
+      ]
+    ) {
+      $(id).addEventListener(
+        'change',
+        setStreams
+      );
+    }
+
+    $('useImu').addEventListener(
+      'change',
+      () => {
+        if (!$('useImu').checked) {
+          robotFrame.quaternion.identity();
+        }
+      }
+    );
+
+    setInterval(
+      () => updatePointCloud(
+        'lidar',
+        lidarPoints
+      ),
+      350
+    );
+
+    setInterval(
+      () => updatePointCloud(
+        'rgbd',
+        rgbdPoints
+      ),
+      350
+    );
+
+    setInterval(
+      () => {
+        if ($('streamCamera').checked) {
+          $('cameraImage').src =
+            `/camera.jpg?t=${Date.now()}`;
+        }
+      },
+      150
+    );
+
+    fetch('/api/streams')
+      .then(response => response.json())
+      .then(state => {
+        $('streamLidar').checked =
+          Boolean(state.lidar);
+
+        $('streamRgbd').checked =
+          Boolean(state.rgbd);
+
+        $('streamCamera').checked =
+          Boolean(state.camera);
+
+        setStreams();
+      })
+      .catch(() => {});
+
+    /*
+     * ============================================================
+     * RESIZE A RENDER LOOP
+     * ============================================================
+     */
+
+    addEventListener(
+      'resize',
+      () => {
+        camera.aspect =
+          innerWidth / innerHeight;
+
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(
+          innerWidth,
+          innerHeight
+        );
+      }
+    );
+
+    renderer.setAnimationLoop(
+      () => {
+        controls.update();
+        renderer.render(
+          scene,
+          camera
+        );
+      }
+    );
+  </script>
+</body>
+</html>

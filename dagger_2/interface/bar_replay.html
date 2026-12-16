@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="cs">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Záznam pruhů G1</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #253341; background: #f5f7fa; font: 15px system-ui, sans-serif; }
+  main { max-width: 860px; margin: auto; padding: 0 16px 24px; }
+  header { position: sticky; top: 0; z-index: 1; background: #f5f7fa; padding: 15px 0 10px; }
+  h1 { margin: 0 0 8px; font-size: 22px; }
+  .controls, .legend { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  button, select { font: inherit; padding: 5px 8px; }
+  button { min-width: 82px; }
+  input { flex: 1; min-width: 120px; }
+  .legend { margin-top: 8px; }
+  .legend span:first-child { color: #187648; }
+  .legend span:nth-child(2) { color: #bd2437; }
+  #mode { margin-left: auto; }
+  #bars { border-radius: 6px; background: white; padding: 8px 12px; }
+  .row { display: grid; grid-template-columns: minmax(150px, 30%) 1fr; gap: 8px;
+         align-items: center; min-height: 23px; font-size: 13px; overflow-wrap: anywhere; }
+  .virtual { color: #734695; }
+  .track { position: relative; height: 10px; background: #e8edf2; }
+  .track > span { position: absolute; }
+  .zero { width: 1px; background: #8392a0; top: -2px; bottom: -2px; }
+  .position { min-width: 2px; background: #23945d; top: 1px; bottom: 1px; }
+  .target { width: 3px; margin-left: -1px; background: #bd2437; top: -3px; bottom: -3px; }
+  output { font-variant-numeric: tabular-nums; white-space: nowrap; }
+</style>
+<main>
+  <header>
+    <h1>Záznam pruhů G1</h1>
+    <div class="controls">
+      <button id="play" disabled>Přehrát</button>
+      <input id="seek" type="range" min="0" max="0" step="0.001" value="0" aria-label="Čas záznamu" disabled>
+      <output id="time">0.00 s</output>
+      <select id="speed" aria-label="Rychlost přehrávání">
+        <option value="0.25">0,25×</option><option value="0.5">0,5×</option>
+        <option value="1" selected>1×</option><option value="2">2×</option>
+      </select>
+    </div>
+    <div class="legend"><span>▬ Aktuální poloha</span><span>│ Cíl policy</span><span id="mode"></span></div>
+  </header>
+  <div id="bars"></div>
+</main>
+<script>
+  addEventListener('DOMContentLoaded', () => {
+    const byId = id => document.getElementById(id);
+    const [layout, ...lines] = byId('samples').textContent.trim().split('\n');
+    const [names, lows, highs] = JSON.parse(layout);
+    const samples = lines.map(line => JSON.parse(line));
+    if (!samples.length) {
+      byId('mode').textContent = 'Záznam neobsahuje žádné vzorky.';
+      return;
+    }
+
+    const walkLabels = ['Vpřed [m/s]', 'Do strany [m/s]', 'Otáčení [rad/s]'];
+    const jointCount = names.length - walkLabels.length;
+    const percent = (value, i) => Math.min(100, Math.max(0, 100 * (value - lows[i]) / (highs[i] - lows[i])));
+    const create = (tag, className) => Object.assign(document.createElement(tag), {className});
+    const bars = names.map((name, i) => {
+      const row = create('div', 'row');
+      const label = create('span', name.includes('_hand_') ? 'virtual' : '');
+      label.textContent = i < jointCount ? name.replace(/_joint$/, '') : walkLabels[i - jointCount];
+      const track = create('div', 'track');
+      const zero = create('span', 'zero');
+      const position = create('span', 'position');
+      const target = create('span', 'target');
+      zero.style.left = percent(0, i) + '%';
+      track.append(zero, position, target);
+      row.append(label, track);
+      byId('bars').append(row);
+      return {position, target};
+    });
+
+    const play = byId('play');
+    const seek = byId('seek');
+    const speed = byId('speed');
+    const duration = samples[samples.length - 1][0];
+    let elapsed = 0, lastFrame = 0, playing = false, currentIndex = -1, animation;
+    seek.max = duration;
+    play.disabled = seek.disabled = duration === 0;
+
+    function render() {
+      let first = 0, last = samples.length;
+      while (first + 1 < last) {
+        const mid = Math.floor((first + last) / 2);
+        if (samples[mid][0] <= elapsed) first = mid;
+        else last = mid;
+      }
+      if (first !== currentIndex) {
+        currentIndex = first;
+        const [, joints, targets, active, walking] = samples[first];
+        byId('mode').textContent = targets === null ? 'Výpadek dat'
+          : active ? (walking ? 'Řízení včetně chůze' : 'Řízení paží a pasu') : 'Náhled';
+        bars.forEach(({position, target}, i) => {
+          position.hidden = joints === null || i >= joints.length;
+          target.hidden = targets === null;
+          if (!position.hidden) {
+            const zero = percent(0, i);
+            const value = percent(joints[i], i);
+            position.style.left = Math.min(zero, value) + '%';
+            position.style.width = Math.abs(zero - value) + '%';
+          }
+          if (!target.hidden) target.style.left = percent(targets[i], i) + '%';
+        });
+      }
+      seek.value = elapsed;
+      byId('time').textContent = elapsed.toFixed(2) + ' / ' + duration.toFixed(2) + ' s';
+    }
+
+    function tick(now) {
+      if (!playing) return;
+      elapsed = Math.min(duration, elapsed + (now - lastFrame) * Number(speed.value) / 1000);
+      lastFrame = now;
+      render();
+      if (elapsed < duration) animation = requestAnimationFrame(tick);
+      else {
+        playing = false;
+        play.textContent = 'Přehrát';
+      }
+    }
+
+    play.onclick = () => {
+      playing = !playing;
+      play.textContent = playing ? 'Pauza' : 'Přehrát';
+      if (playing) {
+        if (elapsed >= duration) elapsed = 0;
+        lastFrame = performance.now();
+        animation = requestAnimationFrame(tick);
+      } else cancelAnimationFrame(animation);
+    };
+    seek.oninput = () => {
+      elapsed = Number(seek.value);
+      lastFrame = performance.now();
+      render();
+    };
+    render();
+  });
+</script>
+<script id="samples" type="application/x-ndjson">

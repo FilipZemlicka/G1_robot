@@ -1,0 +1,152 @@
+groot mám ho v my_projects 
+conda activate isaacsim5.1
+(isaacsim5.1) student@robotpc:~/my_projects/GR00T-VisualSim2Real$ git rev-parse HEAD
+016c70c1e4e76f521963c36691ee69a6ab3ac9cd
+
+(isaacsim5.1) student@robotpc:~/my_projects/IsaacLab$ git log -1 --oneline
+b4c3210247 (HEAD -> main, origin/main, origin/HEAD) Fix beta2 docs deploy selection (#6164)
+
+
+
+
+Fyzické zapojení:
+PC ethernet  → LAN port TP-Linku
+G1 ethernet  → LAN port TP-Linku
+G1 Wi-Fi     → Chairman_5G přes TP-Link
+
+-------------------------------------------------------
+NEJDULEZITEJSI PO RESTARTU
+~/G1/g1_net_dual.sh
+
+
+toto už ne! 
+source ~/G1/g1_ros2_auto.sh list
+
+tím by mělo být vše ready.
+-------------------------------------------------------
+na PC
+
+ip a
+ip route
+
+Pak nastav dvě IP adresy na enp3s0:
+___________________________________
+sudo ip addr flush dev enp3s0
+sudo ip addr add 192.168.123.100/24 dev enp3s0
+sudo ip addr add 192.168.124.100/24 dev enp3s0
+sudo ip link set enp3s0 up
+sudo ip route replace default via 192.168.124.1 dev enp3s0
+sudo resolvectl dns enp3s0 8.8.8.8 1.1.1.1
+sudo resolvectl domain enp3s0 "~."
+
+ověřit:
+ip a show enp3s0
+ip route
+
+Měl bych vidět:
+inet 192.168.123.100/24
+inet 192.168.124.100/24
+default via 192.168.124.1 dev enp3s0
+
+Test:
+ping -c 2 192.168.123.164   # G1 přes ethernet / NX
+ping -c 2 192.168.123.161   # G1 controller / locomotion
+ping -c 2 192.168.124.102   # G1 přes Wi-Fi
+ping -c 2 8.8.8.8           # internet
+ping -c 2 google.com        # DNS + internet
+
+
+
+-------------------------------------------------
+chci se na robota připojit pomocí ethernet:
+na PC
+
+ip a
+ip route
+
+sudo ip addr flush dev enp3s0
+sudo ip addr add 192.168.123.100/24 dev enp3s0
+sudo ip link set enp3s0 up
+
+pak se připojím na robota pomocí 
+
+ssh unitree@192.168.123.164
+
+chci se na robota připojit pomocí wifi:
+na PC
+
+sudo ip addr flush dev enp3s0
+sudo dhclient enp3s0
+ip a show enp3s0
+
+následně se připojím na robota 
+ssh unitree@192.168.124.102
+
+
+---------------------------------------------------
+připojení na robota bud pomocí eth(pokud je připojen) nebo wifi
+
+ssh g1wifi
+ssh g1eth
+
+nebo automaticky
+~/G1/ssh_g1.sh
+
+----------------------------------------------------
+
+spučtění ros2 pro g1 automatické zjištění kabel(eth) / wifi
+
+source ~/G1/g1_ros2_auto.sh
+source ~/G1/g1_ros2_auto.sh list (restartuje daemona :) 
+
+
+_______________________________________________________________-
+na NX:
+virtual env activation:
+
+source ~/venvs/unitree_sdk2/bin/activate
+source /opt/ros/humble/setup.bash
+
+
+
+telemetrie sender zapnout:
+------------------------------------------------------------------
+python3 ~/code/g1_telemetry_udp_sender_v3.py   --dds-iface enP8p1s0   --target-ip 192.168.124.100   --target-port 5005   --send-hz 30   --no-ros-strings
+
+pointcloud z lidaru(v novém terminále):
+------------------------------------------------------------------
+python3 ~/code/g1_lidar_tcp_sender.py   --target-ip 192.168.124.100   --target-port 5006   --control-ip 0.0.0.0   --control-port 5007   --topic /utlidar/cloud_livox_mid360   --hz 3   --max-points 12000
+
+RGB-D kamera:
+načtení driverů:
+-----------------------------------------------------------------
+ros2 launch realsense2_camera rs_launch.py
+
+
+ros2 param set /camera/camera enable_color true
+ros2 param set /camera/camera enable_depth true
+ros2 param set /camera/camera pointcloud__neon_.enable true
+zapnutí sendera:
+
+python3 ~/code/g1_realsense_tcp_sender.py   --target-ip 192.168.124.100   --target-port 5006   --control-port 5008   --camera-topic /camera/camera/color/image_raw   --rgbd-topic /camera/camera/depth/color/points   --camera-hz 8   --rgbd-hz 3   --max-points 12000   --jpeg-quality 75
+
+na PC:
+source /opt/ros/humble/setup.bash
+python3 g1_udp_web_server_v4.py   --listen-ip 0.0.0.0   --telemetry-port 5005   --media-port 5006   --web-ip 0.0.0.0   --web-port 8080   --nx-ip 192.168.124.102   --nx-control-port 5007
+
+
+
+20.7. Na PC:
+python3 g1_udp_web_server_v5.py     --listen-ip 0.0.0.0     --telemetry-port 5005     --media-port 5006     --web-ip 0.0.0.0     --web-port 8080     --nx-ip 192.168.124.102     --lidar-control-port 5007     --realsense-control-port 5008     --robot-command-port 5009     --robot-command-token 7Wrw8F0NI-0J4t7YbeJYYhnrJZwu3qWoof0c8roZs8k4rQ2Afg_bgN9GUD3B0xkX 
+
+Na NX:
+source ~/venvs/unitree_sdk2/bin/activate
+source /opt/ros/humble/setup.bash
+python ~/code/g1_process_manager.py ~/code/g1_nx.toml
+
+
+
+
+
+
+

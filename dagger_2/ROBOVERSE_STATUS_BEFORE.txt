@@ -1,0 +1,24 @@
+ M config_run/configs/chairman_separate/eval_dagger_video.yaml
+ M config_run/configs/chairman_separate/eval_ppo.yaml
+ M config_run/configs/chairman_separate/eval_ppo_video.yaml
+ M config_run/configs/chairman_separate/train_dagger.yaml
+ M config_run/main_separate.py
+ M config_run/separate_dagger.py
+?? config_run/dagger_separate_real.md
+?? config_run/dagger_vp/deployment.py
+?? config_run/dagger_vp/input_video.py
+?? config_run/dagger_vp/server_v8.py
+?? config_run/dagger_vp/student_v1_runtime.py
+?? config_run/deploy_dagger_real_camera_sim.py
+?? config_run/deploy_dagger_separate_real.py
+?? config_run/deploy_dagger_student_v1.md
+?? config_run/deploy_dagger_student_v1.py
+?? config_run/real_camera_sim.md
+?? config_run/separate_ppo_eval.py
+?? config_run/server_v8_waist.patch
+?? metasim/test/test_chairman_separate_ppo_eval.py
+?? metasim/test/test_dagger_real_camera_sim.py
+?? metasim/test/test_dagger_separate_real.py
+?? metasim/test/test_deploy_dagger_student_v1.py
+?? metasim/test/test_server_v8_policy.py
+?? metasim/test/test_server_v8_waist.py

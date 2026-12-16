@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+
+# Přístupové údaje
+*.secret
+.env
+.env.*
+*.pem
+
+# Zálohy
+zaloha/
+code/
+dagger_2/recordings/
+dagger_2/dagger_separate_l40s_inline_640x360_404/
+dagger_2/dagger_separate_l40_stable_v2_640x360/
+# IDE
+.vscode/
+*.code-workspace
+
+# Modely a checkpointy
+*.pt
+*.pth
+*.ckpt
+
+# Videa a logy
+*.mp4
+*.log

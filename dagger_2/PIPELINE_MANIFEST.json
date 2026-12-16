@@ -1,0 +1,110 @@
+[
+  {
+    "path": "README_DAGGER_2.md",
+    "sha256": "f8600204d1eae85cc1072cdcd430809258a666f6bb86c25e6f8e4156d89d9bb7"
+  },
+  {
+    "path": "README_PIPELINE.md",
+    "sha256": "350e6d64d8b178a2acedb9f5bc52ea340179fce1522333ae03559ca51e3231ba"
+  },
+  {
+    "path": "hand/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "hand/dummy.py",
+    "sha256": "f127f3edbcbb38e1e535a75b11e99bacdd2f0b81967f567a5ebab5aef81ca8e2"
+  },
+  {
+    "path": "interface/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "interface/controls.py",
+    "sha256": "03333c8c14fc34b8bd7eccf9ef2a3291656a5c4db339e8fe1d7b9e2f163bb3f4"
+  },
+  {
+    "path": "interface/observation.py",
+    "sha256": "61e2f8d909570f37c62182aed567ab04a65e2743ea313106c5737dbab67cf64e"
+  },
+  {
+    "path": "interface/recording.py",
+    "sha256": "1912d3c0f461c41ab1a39c28b1537227697e471f0c23861eab68e2c4166908bc"
+  },
+  {
+    "path": "interface/robot.py",
+    "sha256": "c501a720839ec5b893bdfaeb07c46d9fd4e14f3397f16840465af87bb8fdd8fd"
+  },
+  {
+    "path": "interface/runtime.py",
+    "sha256": "f695aff82ba2f7da30bbcdcbd9579c78629e32187ee8816840738f078bc6f3df"
+  },
+  {
+    "path": "interface/sensors.py",
+    "sha256": "edc643d1fb317b7f00b46408670086882efbf8105e153701266f5f96077c020f"
+  },
+  {
+    "path": "main.py",
+    "sha256": "0577d2619080904d06a4ff455c4db82cd26b224eef915dd427fed4756f786654"
+  },
+  {
+    "path": "policy/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "policy/student.py",
+    "sha256": "23a13d20c1520d3f76e8f61e11003ef31e65d630483a4df404cfef20099f0c30"
+  },
+  {
+    "path": "requirements.txt",
+    "sha256": "f816bb763e897986566cefcdca7104c23b29ab6d6158e5d8450c0e7588f6cf10"
+  },
+  {
+    "path": "robot_config.json",
+    "sha256": "9ee08f99893d4d4672803c5fd20fb957078d3117b587df3ef5c8197aa3a84678"
+  },
+  {
+    "path": "tests/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "tests/gui_smoke.py",
+    "sha256": "7bb8c0df8b4baf846182792db51a0bbc4540e6ece6ec0c5dfc057ce904fadcdb"
+  },
+  {
+    "path": "tests/test_pipeline.py",
+    "sha256": "c581ec4f78d82aa4703b2a08d25f67d8af85f7664679060b1331c0cd4883c375"
+  },
+  {
+    "path": "tests/test_robot.py",
+    "sha256": "6bd621449a197f5243249762bf07607c0db96de5bcc6abceb9887e550bf546e5"
+  },
+  {
+    "path": "validation/live_preview_recording.json",
+    "sha256": "777f5febea53a5ae47715f8e45401d5b49786f46877b1d05c4d760da94fa2de6"
+  },
+  {
+    "path": "validation/live_sensors.json",
+    "sha256": "484fb76f955a7217bb52c109f490e38949e5b7d4167900b72317a489e2616fb9"
+  },
+  {
+    "path": "validation/model_check.json",
+    "sha256": "8d626eba4386628862556987f9a1e75f0090e5829f6333e65162cd467732a65b"
+  },
+  {
+    "path": "validation/server_after_preview.json",
+    "sha256": "8488b60feb758a169fe29c877e668a313219b5b1b5caf4a4ab0d698c155fd9b0"
+  },
+  {
+    "path": "vizualization/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "vizualization/gui.py",
+    "sha256": "d15c48e81e03561ad0fc1623b57ac97607bc7e3acb6b95b1a760961dec7adc15"
+  },
+  {
+    "path": "tests/test_http_diagnostics.py",
+    "sha256": "37e7d71abba97a30b98563e372a59b7354145c75fafffa569b749991675cfaaf"
+  }
+]
